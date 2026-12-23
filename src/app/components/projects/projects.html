@@ -1,0 +1,167 @@
+<section id="projetos" class="border-t border-slate-800/80 py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-10">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-400">Projetos</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+        Projeto em destaque
+      </h2>
+      <p class="mt-2 text-sm text-slate-400 sm:text-base">
+        Focado em qualidade e prática real — atualizado continuamente conforme novas funcionalidades ficam prontas.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      @for (project of projects; track project.id) {
+        <article
+          class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 transition-colors hover:border-blue-500/40"
+        >
+          <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+                  {{ project.status }}
+                </span>
+                @if (project.highlight) {
+                  <span class="text-xs font-medium text-slate-400">Projeto principal</span>
+                }
+              </div>
+
+              <h3 class="mt-4 text-2xl font-bold text-slate-50">
+                {{ project.title }}
+              </h3>
+              <p class="mt-1 text-sm font-medium text-blue-400">
+                {{ project.subtitle }}
+              </p>
+
+              <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                {{ project.description }}
+              </p>
+
+              <ul class="mt-5 space-y-2">
+                @for (feature of project.features; track feature) {
+                  <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                    <svg
+                      class="mt-0.5 h-4 w-4 shrink-0 text-blue-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{{ feature }}</span>
+                  </li>
+                }
+              </ul>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                @for (tech of project.technologies; track tech) {
+                  <span
+                    class="rounded-md border border-slate-700/80 bg-slate-950/90 px-2.5 py-1 text-xs font-medium text-slate-300"
+                  >
+                    {{ tech }}
+                  </span>
+                }
+              </div>
+
+              <div class="mt-7 flex flex-wrap items-center gap-3">
+                @if (project.liveUrl) {
+                  <a
+                    [href]="project.liveUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                  >
+                    Ver projeto no ar
+                  </a>
+                }
+                @if (project.repoUrl) {
+                  <a
+                    [href]="project.repoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:border-blue-500/50 hover:text-blue-300"
+                  >
+                    Código no GitHub
+                  </a>
+                }
+                @if (!project.liveUrl && !project.repoUrl) {
+                  <span
+                    class="inline-flex items-center rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-2 text-xs font-medium text-slate-400"
+                  >
+                    Links de deploy e repositório serão adicionados em breve
+                  </span>
+                }
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div
+                class="rounded-xl border border-slate-800 bg-slate-950 p-4 shadow-inner"
+                aria-hidden="true"
+              >
+                <div
+                  class="flex items-center justify-between border-b border-slate-800 pb-3 text-xs"
+                >
+                  <span class="font-semibold text-slate-200">Store / Header</span>
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[11px] text-slate-300"
+                    >
+                      Favoritos
+                    </span>
+                    <span
+                      class="rounded-md border border-blue-500/30 bg-blue-500/15 px-2 py-1 text-[11px] font-medium text-blue-300"
+                    >
+                      Carrinho
+                    </span>
+                  </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+                    <div class="h-14 rounded-md bg-gradient-to-br from-slate-800 to-slate-900"></div>
+                    <div class="mt-2.5 h-2.5 w-3/4 rounded bg-slate-700"></div>
+                    <div class="mt-1.5 h-2 w-1/2 rounded bg-blue-500/40"></div>
+                    <div class="mt-3 flex gap-1.5">
+                      <span class="flex-1 rounded bg-blue-600/80 py-1 text-center text-[10px] text-white">
+                        + Carrinho
+                      </span>
+                      <span class="rounded border border-slate-700 px-2 py-1 text-[10px] text-slate-300">
+                        ♥
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
+                    <div class="h-14 rounded-md bg-gradient-to-br from-blue-950/60 to-slate-900"></div>
+                    <div class="mt-2.5 h-2.5 w-2/3 rounded bg-slate-700"></div>
+                    <div class="mt-1.5 h-2 w-1/2 rounded bg-blue-500/40"></div>
+                    <div class="mt-3 flex gap-1.5">
+                      <span class="flex-1 rounded bg-blue-600/80 py-1 text-center text-[10px] text-white">
+                        + Carrinho
+                      </span>
+                      <span class="rounded border border-blue-500/40 bg-blue-500/10 px-2 py-1 text-[10px] text-blue-300">
+                        ♥
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-3 flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-900/40 px-3 py-2 text-[11px] text-slate-400"
+                >
+                  <span>Adicionar / Remover sincronizado</span>
+                  <span class="text-blue-400">Angular</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

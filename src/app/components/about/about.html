@@ -1,0 +1,31 @@
+<section id="sobre" class="border-t border-slate-800/80 py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-400">Sobre mim</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+        Foco em código limpo e evolução prática
+      </h2>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="space-y-4 text-base leading-relaxed text-slate-300 lg:col-span-2">
+        @for (paragraph of paragraphs; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
+
+      <div class="space-y-3">
+        @for (item of highlights; track item.label) {
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <span class="block text-xs font-medium uppercase tracking-wider text-slate-400">
+              {{ item.label }}
+            </span>
+            <span class="mt-1 block text-sm font-semibold text-blue-300">
+              {{ item.value }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

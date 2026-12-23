@@ -1,0 +1,42 @@
+<section id="contato" class="border-t border-slate-800/80 py-16 sm:py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-10">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-400">Contato</p>
+      <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+        Vamos conversar
+      </h2>
+      <p class="mt-2 text-sm text-slate-400 sm:text-base">
+        Aberto a oportunidades de estágio, júnior em Front-End e troca de ideias sobre projetos.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      @for (contact of contacts; track contact.label) {
+        <a
+          [href]="contact.href"
+          [attr.target]="contact.external ? '_blank' : null"
+          [attr.rel]="contact.external ? 'noopener noreferrer' : null"
+          class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition-all hover:border-blue-500/50 hover:bg-slate-900"
+        >
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            {{ contact.label }}
+          </span>
+          <span
+            class="mt-2 flex items-center justify-between gap-2 text-sm font-medium text-slate-100 transition-colors group-hover:text-blue-400"
+          >
+            <span class="truncate">{{ contact.value }}</span>
+            <svg
+              class="h-4 w-4 shrink-0 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

@@ -1,5 +1,7 @@
 # Portfolio
 
+## link para o projeto no ar: https://portfolio-eight-olive-x26y55qeor.vercel.app/
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
 
 ## Development server
